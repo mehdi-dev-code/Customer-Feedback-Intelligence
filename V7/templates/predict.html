@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block sub %}V7 &middot; Predictive Intelligence agent: TF-IDF + Logistic Regression / Random Forest{% endblock %}
+{% block content %}
+<div class="notice"><b>Label provenance:</b> sentiment labels are machine-generated (VADER or Azure), not human-verified, unless the CSV's <code>label_source</code> column says otherwise. The models learn to imitate that labeller. Metrics are cross-validated estimates on this dataset only.</div>
+<div class="card">
+  <h2>Dataset</h2>
+  <form method="post" action="/predict/dataset" enctype="multipart/form-data">
+    <div class="row">
+      <label>Source<br><select name="choice">
+        <option value="current" {% if choice=='current' %}selected{% endif %}>Current analysed dataset (from the Dashboard)</option>
+        <option value="demo" {% if choice=='demo' %}selected{% endif %}>Demo labelled dataset (240 synthetic reviews)</option>
+        <option value="upload" {% if choice=='upload' %}selected{% endif %}>Upload labelled CSV (customer_id, product, feedback, sentiment)</option></select></label>
+      <label>CSV (if upload)<br><input type="file" name="file" accept=".csv"></label>
+      <button>Use this dataset</button>
+    </div>
+  </form>
+  <p class="label">Now using: <b>{{ source }}</b>. Training needs at least {{ min_per_class }} reviews in every class, otherwise the agent refuses.</p>
+</div>
+<div class="card"><h2>Model evaluation dashboard</h2><div id="dash"><p class="label">Loading...</p></div><div style="position:relative;height:260px"><canvas id="cmp"></canvas></div></div>
+<div class="card">
+  <h2>Predictive agent</h2>
+  <div id="chat" class="chat"></div>
+  <div class="row"><input id="q" class="wide" type="text" style="flex:1" placeholder="Train both models, then evaluate them">
+    <button id="send">Ask</button><button id="clear" class="secondary">Clear</button></div>
+  <label>Agent: <select id="mode"><option value="auto">OpenAI function calling (rule-based planner if no key)</option><option value="rules">Rule-based planner only</option></select></label>
+  <p class="label">Try: <a href="#" class="ex">Train both models and evaluate them</a> &middot; <a href="#" class="ex">Predict: "The battery died after two days, terrible"</a> &middot; <a href="#" class="ex">Show model status</a></p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const chat=document.getElementById('chat'), q=document.getElementById('q'); let chart=null;
+function el(t,c,x){const d=document.createElement(t);if(c)d.className=c;if(x!==undefined)d.textContent=x;return d;}
+function add(text,cls){const d=el('div','msg '+cls,text);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function table(head,rows){const t=el('table');const h=el('tr');head.forEach(x=>h.appendChild(el('th',null,x)));t.appendChild(h);rows.forEach(r=>{const tr=el('tr');r.forEach(c=>tr.appendChild(el('td',null,String(c))));t.appendChild(tr);});const w=el('div','tablewrap');w.appendChild(t);return w;}
+async function loadDash(){const j=await (await fetch('/predict/metrics')).json();const box=document.getElementById('dash');box.innerHTML='';
+  const tasks=Object.keys(j.metrics||{});
+  if(!tasks.length){box.appendChild(el('p','label','No models trained yet. Ask the agent to train them (it will refuse if class counts are too small).'));if(chart){chart.destroy();chart=null;}return;}
+  const labels=[],acc=[],f1=[];
+  tasks.forEach(t=>{const r=j.metrics[t];
+    box.appendChild(el('h3',null,t+' - '+r.rows+' rows, '+r.cv_splits+'-fold stratified CV, trained '+r.trained_at+' on '+r.source));
+    box.appendChild(el('p',r.note.includes('CAUTION')?'warn':'label',r.note));box.appendChild(el('p','label','Baseline (always predict majority class) accuracy: '+r.majority_class_baseline_accuracy+' | labels: '+r.label_provenance.label_source));
+    const rows=Object.entries(r.models).map(([n,m])=>{labels.push(t+' / '+n);acc.push(m.accuracy);f1.push(m.f1_negative??m.f1_macro);
+      return [n,m.accuracy,m.precision_negative??m.precision_macro,m.recall_negative??m.recall_macro,m.f1_negative??m.f1_macro,m.roc_auc??'n/a (multiclass)'];});
+    box.appendChild(table(['Model','Accuracy','Precision','Recall','F1','ROC-AUC'],rows));
+    Object.entries(r.models).forEach(([n,m])=>{box.appendChild(el('p','label','Confusion matrix '+n+' (rows=true, columns=predicted, order '+r.labels.join(' / ')+')'));
+      box.appendChild(table(['true \\ pred'].concat(r.labels),m.confusion_matrix.map((row,i)=>[r.labels[i]].concat(row))));});});
+  if(chart)chart.destroy();
+  chart=new Chart(document.getElementById('cmp'),{type:'bar',data:{labels:labels,datasets:[{label:'Accuracy',data:acc,backgroundColor:'#3b6ea8'},{label:'F1 (negative class for binary, macro for 3-class)',data:f1,backgroundColor:'#e08a3c'}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:1}}}});}
+function traceTable(trace){return table(['Round','Tool','Arguments','Status','Duration (ms)'],trace.map(r=>[r.round,r.tool,r.args,r.status,r.ms]));}
+async function send(text){text=text||q.value.trim();if(!text)return;add(text,'user');q.value='';const b=document.getElementById('send');b.disabled=true;
+  try{const r=await fetch('/predict/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,mode:document.getElementById('mode').value})});
+    const j=await r.json();const d=add(j.answer||j.error,'bot');
+    if(j.label)d.appendChild(el('div','label',j.label+(j.notice?' | '+j.notice:'')));
+    if(j.trace&&j.trace.length)d.appendChild(traceTable(j.trace));
+    loadDash();}catch(e){add('Request failed: '+e,'bot');}b.disabled=false;q.focus();}
+document.getElementById('send').onclick=()=>send();
+q.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+document.getElementById('clear').onclick=async()=>{await fetch('/predict/clear',{method:'POST'});chat.innerHTML='';};
+document.querySelectorAll('.ex').forEach(a=>a.onclick=e=>{e.preventDefault();send(a.textContent);});
+loadDash();
+</script>
+{% endblock %}

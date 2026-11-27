@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Customer Feedback Intelligence{% endblock %}</title>
+<style>
+  :root { --bg:#f4f6f9; --card:#fff; --text:#1c2733; --muted:#5d6b7a; --line:#dde3ea; --accent:#3b6ea8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  header { background:var(--accent); color:#fff; padding:18px 24px; }
+  header h1 { margin:0; font-size:1.4rem; } header p { margin:4px 0 0; opacity:.9; font-size:.9rem; }
+  main { max-width:1100px; margin:0 auto; padding:20px 16px 40px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  .card h2 { margin:0 0 10px; font-size:1.05rem; }
+  .notice { background:#fff6df; border:1px solid #ecd28a; color:#6b4e00; padding:10px 14px; border-radius:8px; margin-bottom:12px; }
+  .alert { background:#fdecea; border:1px solid #f1b5b0; color:#8a1f17; padding:10px 14px; border-radius:8px; margin-bottom:12px; }
+  .label { color:var(--muted); font-size:.82rem; font-style:italic; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; } .tablewrap { overflow-x:auto; }
+  button,.btn { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:9px 16px; font-size:.95rem; cursor:pointer; text-decoration:none; display:inline-block; }
+  button:disabled { opacity:.6; cursor:wait; }
+  button.secondary { background:#6b7b8c; }
+  input[type=text],input[type=number],textarea,select { padding:8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  textarea,input.wide { width:100%; }
+  .chat { height:420px; overflow-y:auto; background:#fafbfc; border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:10px; }
+  .msg { margin-bottom:12px; max-width:85%; padding:9px 12px; border-radius:10px; white-space:pre-wrap; }
+  .msg.user { background:#dbeafe; margin-left:auto; } .msg.bot { background:#fff; border:1px solid var(--line); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin-bottom:10px; }
+  code { background:#eef2f6; padding:1px 5px; border-radius:4px; }
+  .ok { color:#1b7a3a; font-weight:600; } .bad { color:#a31f17; font-weight:600; } .warn { color:#8a6100; font-weight:600; }
+</style></head><body>
+<header><h1>Customer Feedback Intelligence</h1><p>{% block sub %}{% endblock %}</p></header>
+{% include 'nav.html' %}
+<main>
+{% if state.error %}<div class="alert">{{ state.error }}</div>{% endif %}
+{% block content %}{% endblock %}
+</main>
+{% block scripts %}{% endblock %}
+</body></html>

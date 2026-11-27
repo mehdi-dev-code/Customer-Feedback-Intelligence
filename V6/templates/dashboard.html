@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Feedback Intelligence</title>
+<style>
+  :root { --bg:#f4f6f9; --card:#fff; --text:#1c2733; --muted:#5d6b7a; --line:#dde3ea; --accent:#3b6ea8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  header { background:var(--accent); color:#fff; padding:18px 24px; }
+  header h1 { margin:0; font-size:1.4rem; }
+  header p { margin:4px 0 0; opacity:.9; font-size:.9rem; }
+  main { max-width:1100px; margin:0 auto; padding:20px 16px 40px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  .card h2 { margin:0 0 10px; font-size:1.05rem; }
+  .alert { background:#fdecea; border:1px solid #f1b5b0; color:#8a1f17; padding:12px 14px; border-radius:8px; margin-bottom:16px; }
+  .badge { display:inline-block; background:#e8f1fb; border:1px solid #b9d3ef; color:#1d4a7a; padding:8px 12px; border-radius:8px; margin-bottom:16px; font-size:.95rem; }
+  .grid { display:grid; gap:12px; }
+  .kpis { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom:16px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .kpi .v { font-size:1.6rem; font-weight:700; }
+  .kpi .l { color:var(--muted); font-size:.85rem; }
+  .charts { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .chartbox { position:relative; height:260px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  .tablewrap { overflow-x:auto; }
+  .phrases span { display:inline-block; background:#eef2f6; border-radius:14px; padding:4px 10px; margin:3px 4px 3px 0; font-size:.88rem; }
+  .report-label { color:var(--muted); font-size:.85rem; margin-bottom:8px; font-style:italic; }
+  .report h3 { margin:14px 0 6px; font-size:.98rem; }
+  .report ul { margin:0; padding-left:20px; }
+  .report li { margin-bottom:4px; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:9px 16px; font-size:.95rem; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  input[type=file] { display:block; margin:8px 0 12px; }
+  .notice { background:#fff6df; border:1px solid #ecd28a; color:#6b4e00; padding:12px 14px; border-radius:8px; margin-bottom:16px; }
+  select { display:block; margin:8px 0 12px; padding:6px; }
+  .dl { float:right; font-size:.85rem; font-weight:400; color:var(--accent); }
+  .hint { color:var(--muted); font-size:.88rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Customer Feedback Intelligence</h1>
+  <p>V6 &middot; V5 + Predictive Intelligence (profile-first, cross-validated models)</p>
+</header>
+<main>
+  {% if state.error %}<div class="alert">{{ state.error }}</div>{% endif %}
+  {% if state.notice %}<div class="notice">{{ state.notice }}</div>{% endif %}
+
+  <section class="card">
+    <h2>Analyse feedback</h2>
+    <form id="run-form" method="post" action="analyze" enctype="multipart/form-data">
+      <label class="hint">Backend
+        <select name="mode">
+          {% for key, label in modes.items() %}<option value="{{ key }}" {% if key == state.mode %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="hint">Executive report
+        <select name="report_mode">
+          {% for key, label in report_modes.items() %}<option value="{{ key }}" {% if key == state.report_mode %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="hint">CSV with columns customer_id, product, feedback (max {{ max_rows }} rows). Leave empty to use the sample file.
+        <input type="file" name="file" accept=".csv">
+      </label>
+      <button id="run-btn" type="submit">Run analysis</button>
+    </form>
+  </section>
+
+  {% if state.kpis %}
+  {% set k = state.kpis %}
+  <div class="badge">Backend used: <strong>{{ k.backend }}</strong> &middot; Source: {{ state.source }}</div>
+
+  <div class="grid kpis">
+    <div class="kpi"><div class="v">{{ k.total_reviews }}</div><div class="l">Reviews analysed</div></div>
+    <div class="kpi"><div class="v">{{ k.sentiment_pct.positive }}%</div><div class="l">Positive</div></div>
+    <div class="kpi"><div class="v">{{ k.sentiment_pct.negative }}%</div><div class="l">Negative</div></div>
+    <div class="kpi"><div class="v">{{ k.net_sentiment_score }}</div><div class="l">Net sentiment score</div></div>
+    <div class="kpi"><div class="v">{{ k.highest_risk_product or "n/a" }}</div><div class="l">Highest risk product</div></div>
+  </div>
+
+  <div class="grid charts">
+    <section class="card"><h2>Sentiment split</h2><div class="chartbox"><canvas id="sentChart"></canvas></div></section>
+    <section class="card"><h2>Negative rate by product (%)</h2><div class="chartbox"><canvas id="prodChart"></canvas></div></section>
+    <section class="card"><h2>Complaint categories</h2><div class="chartbox"><canvas id="catChart"></canvas></div></section>
+  </div>
+
+  <section class="card">
+    <h2>Products</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Product</th><th>Reviews</th><th>Positive</th><th>Neutral</th><th>Negative</th><th>Mixed</th><th>Negative rate</th><th>Net sentiment</th></tr></thead>
+        <tbody>
+        {% for p in k.by_product %}
+          <tr><td>{{ p.product }}</td><td>{{ p.reviews }}</td><td>{{ p.positive }}</td><td>{{ p.neutral }}</td><td>{{ p.negative }}</td><td>{{ p.mixed }}</td><td>{{ p.negative_rate }}%</td><td>{{ p.net_sentiment }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Analysed reviews <a class="dl" href="download">Download results (CSV)</a></h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Customer</th><th>Product</th><th>Feedback</th><th>Sentiment</th><th>Key phrases</th></tr></thead>
+        <tbody>
+        {% for r in state.rows.itertuples() %}
+          <tr><td>{{ r.customer_id }}</td><td>{{ r.product }}</td><td>{{ r.feedback }}</td><td>{{ r.sentiment }}</td><td>{{ r.key_phrases }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Top key phrases</h2>
+    <div class="phrases">
+      {% for p in k.top_key_phrases %}<span>{{ p.phrase }} ({{ p.count }})</span>{% else %}<span>No key phrases returned.</span>{% endfor %}
+    </div>
+  </section>
+
+  <section class="card report">
+    <h2>Executive report <a class="dl" href="report.pptx">Download PowerPoint</a></h2>
+    <div class="report-label">{{ state.report.label }}</div>
+    {% for s in state.report.sections %}
+      <h3>{{ s.title }}</h3>
+      <ul>{% for item in s["items"] %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endfor %}
+  </section>
+
+  <section class="card" id="chatbot">
+    <h2>V4 Context-Based Feedback Chatbot</h2>
+    <p class="hint">Ask questions about the currently analysed dataset. Answers use the calculated KPIs and up to 30 review excerpts.</p>
+    {% if state.chat_model %}<p class="hint">Model used: {{ state.chat_model }}</p>{% endif %}
+    {% if state.chat_error %}<div class="notice">{{ state.chat_error }}</div>{% endif %}
+    <div style="max-height:360px;overflow:auto;margin:12px 0">
+      {% for m in chat_history %}
+        <div style="padding:10px;margin:8px 0;border-radius:8px;background:{% if m.role == 'user' %}#e8f1fb{% else %}#f1f4f7{% endif %}">
+          <strong>{% if m.role == 'user' %}You{% else %}Assistant{% endif %}:</strong><br>
+          <span style="white-space:pre-wrap">{{ m.content }}</span>
+        </div>
+      {% else %}<p class="hint">No messages yet. Try: “Which product needs attention and what evidence supports that?”</p>{% endfor %}
+    </div>
+    <form method="post" action="chat">
+      <label class="hint">Your question
+        <input name="question" type="text" maxlength="2000" required style="display:block;width:100%;padding:10px;margin:8px 0 12px;border:1px solid var(--line);border-radius:8px" placeholder="Ask about customer satisfaction, products or complaints...">
+      </label>
+      <button type="submit">Ask chatbot</button>
+    </form>
+    <form method="post" action="clear-chat" style="margin-top:10px"><button type="submit" style="background:#667788">Clear chat</button></form>
+  </section>
+
+
+  <section class="card" id="business-analyst">
+    <h2>V5 Agentic AI Business Analyst</h2>
+    <p class="hint">This agent can execute Python tools for KPIs, product performance, complaint categories, averages and review search. Tool results—not model guesses—supply the data.</p>
+    {% if business_model %}<p class="hint">Agent used: {{ business_model }}</p>{% endif %}
+    {% if business_error %}<div class="notice">{{ business_error }}</div>{% endif %}
+    <div style="max-height:420px;overflow:auto;margin:12px 0">
+      {% for m in business_history %}
+        <div style="padding:10px;margin:8px 0;border-radius:8px;background:{% if m.role == 'user' %}#e8f1fb{% else %}#f1f4f7{% endif %}">
+          <strong>{% if m.role == 'user' %}You{% else %}Business Analyst{% endif %}:</strong><br>
+          <span style="white-space:pre-wrap">{{ m.content }}</span>
+        </div>
+      {% else %}<p class="hint">Try: “Compare the two riskiest products, calculate the average negative rate, and find review evidence explaining the main complaints.”</p>{% endfor %}
+    </div>
+    {% if business_traces %}<h3>Latest execution trace</h3><div class="tablewrap"><table><thead><tr><th>Round</th><th>Tool</th><th>Arguments</th><th>Status</th><th>Duration (ms)</th></tr></thead><tbody>{% for t in business_traces %}<tr><td>{{ t.round }}</td><td><strong>{{ t.tool }}</strong></td><td>{{ t.args }}</td><td>{{ t.status }}</td><td>{{ t.duration_ms }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+    <form method="post" action="business-agent">
+      <label class="hint">Ask the Business Analyst
+        <input name="question" type="text" maxlength="2000" required style="display:block;width:100%;padding:10px;margin:8px 0 12px;border:1px solid var(--line);border-radius:8px" placeholder="Compare products and find supporting customer reviews...">
+      </label>
+      <button type="submit">Run Business Analyst</button>
+    </form>
+    <form method="post" action="clear-business-agent" style="margin-top:10px"><button type="submit" style="background:#667788">Clear Business Analyst history</button></form>
+  </section>
+
+
+  <section class="card" id="predictive-agent">
+    <h2>V6 Predictive Intelligence Agent</h2>
+    <p class="hint">Train local TF-IDF + Logistic Regression and Random Forest models. The supplied sentiment labels are training targets, not necessarily human-verified truth.</p>
+    {% if ml_error %}<div class="notice">{{ ml_error }}</div>{% endif %}
+    <form method="post" action="ml/profile"><button type="submit">Profile dataset</button></form>
+    {% if ml_profile %}<h3>Dataset profile</h3><pre style="white-space:pre-wrap">{{ ml_profile|tojson(indent=2) }}</pre>{% endif %}
+    <form method="post" action="ml/train" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px">
+      <select name="task"><option value="binary">Binary: negative vs non-negative</option><option value="multiclass">Three-class: positive / neutral / negative</option></select>
+      <button type="submit">Train and evaluate both models</button>
+    </form>
+    {% if ml_results %}<h3>Latest training result</h3><pre style="white-space:pre-wrap;overflow:auto">{{ ml_results|tojson(indent=2) }}</pre>{% endif %}
+    <h3>Predict a new review</h3>
+    <form method="post" action="ml/predict">
+      <textarea name="feedback" rows="3" required maxlength="2000" style="display:block;width:100%;padding:10px;margin:8px 0" placeholder="Type a new customer review..."></textarea>
+      <select name="task"><option value="binary">Binary classification</option><option value="multiclass">Three-class classification</option></select>
+      <select name="model_name"><option>Logistic Regression</option><option>Random Forest</option></select>
+      <button type="submit">Predict sentiment</button>
+    </form>
+    {% if ml_prediction %}<h3>Prediction</h3><pre style="white-space:pre-wrap">{{ ml_prediction|tojson(indent=2) }}</pre>{% endif %}
+  </section>
+
+  <script id="chart-data" type="application/json">{{ {"counts": k.sentiment_counts, "products": k.by_product, "cats": k.complaint_categories}|tojson }}</script>
+  {% endif %}
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('run-form');
+  form.addEventListener('submit', function () {
+    var b = document.getElementById('run-btn');
+    b.disabled = true; b.textContent = 'Analysing...';
+  });
+
+  var el = document.getElementById('chart-data');
+  if (!el || !window.Chart) { return; }
+  var d = JSON.parse(el.textContent);
+  var common = { responsive: true, maintainAspectRatio: false };
+
+  new Chart(document.getElementById('sentChart'), {
+    type: 'doughnut',
+    data: { labels: ['Positive', 'Neutral', 'Negative', 'Mixed'],
+            datasets: [{ data: [d.counts.positive, d.counts.neutral, d.counts.negative, d.counts.mixed],
+                         backgroundColor: ['#2e9e6b', '#9aa5b1', '#d9534f', '#e0a030'] }] },
+    options: Object.assign({ plugins: { legend: { position: 'bottom' } } }, common)
+  });
+
+  new Chart(document.getElementById('prodChart'), {
+    type: 'bar',
+    data: { labels: d.products.map(function (p) { return p.product; }),
+            datasets: [{ label: 'Negative rate (%)', data: d.products.map(function (p) { return p.negative_rate; }),
+                         backgroundColor: '#d9534f' }] },
+    options: Object.assign({ scales: { y: { beginAtZero: true, max: 100 } } }, common)
+  });
+
+  new Chart(document.getElementById('catChart'), {
+    type: 'bar',
+    data: { labels: d.cats.map(function (c) { return c.category; }),
+            datasets: [{ label: 'Complaints', data: d.cats.map(function (c) { return c.count; }),
+                         backgroundColor: '#3b6ea8' }] },
+    options: Object.assign({ indexAxis: 'y', scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }, common)
+  });
+})();
+</script>
+</body>
+</html>

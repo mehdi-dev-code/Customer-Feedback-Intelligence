@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block sub %}V4 &middot; Context-based chatbot, grounded in the current dataset{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Ask about your uploaded feedback</h2>
+  <p class="label">Data in use: {{ state.source or 'none yet' }} &middot; sentiment backend: {{ state.kpis.backend if state.kpis else '-' }}. Answers use only the calculated KPIs and a few matching reviews (no customer IDs).</p>
+  <div id="chat" class="chat">
+    {% for m in history %}<div class="msg {{ 'user' if m.role=='user' else 'bot' }}">{{ m.content }}</div>{% endfor %}
+  </div>
+  <div class="row">
+    <input id="q" class="wide" type="text" placeholder="e.g. Which product has the most complaints?" style="flex:1">
+    <button id="send">Send</button>
+    <button id="clear" class="secondary">Clear chat</button>
+    <a class="btn" href="/report.pptx">Download PowerPoint report</a>
+  </div>
+  <label>Model: <select id="mode"><option value="auto">Auto (Gemini, Ollama, then rules)</option><option value="rules">Rules only (no AI)</option></select></label>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const chat=document.getElementById('chat'), q=document.getElementById('q');
+function add(text, cls, label){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;
+  if(label){const l=document.createElement('div');l.className='label';l.textContent=label;d.appendChild(l);}
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+async function send(){const text=q.value.trim();if(!text)return;add(text,'user');q.value='';
+  const b=document.getElementById('send');b.disabled=true;
+  try{const r=await fetch('/chat/ask',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({question:text,mode:document.getElementById('mode').value})});
+    const j=await r.json();add(j.answer||j.error,'bot',j.label?(j.label+(j.notice?' | '+j.notice:'')):null);}
+  catch(e){add('Request failed: '+e,'bot');}b.disabled=false;q.focus();}
+document.getElementById('send').onclick=send;
+q.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+document.getElementById('clear').onclick=async()=>{await fetch('/chat/clear',{method:'POST'});chat.innerHTML='';};
+</script>
+{% endblock %}

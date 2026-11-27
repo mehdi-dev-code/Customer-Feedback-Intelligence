@@ -1,0 +1,21 @@
+# secrets: never commit these
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# generated at run time
+uploads/
+output/
+models/
+*.joblib
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

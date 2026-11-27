@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block sub %}V5 &middot; RAG evaluation{% endblock %}
+{% block content %}
+<div class="card"><h2>Retrieval evaluation (Top-{{ top_k }}, threshold {{ threshold }})</h2>
+<p class="label">Embeddings: {{ engine.embedder }}. Test cases are written for the Laptop/Mobile/Headphones sample (sample_feedback_20.csv); on other data most will not apply. This checks retrieval only. Generated answers must still be read against the sources.</p>
+<div class="tablewrap"><table><thead><tr><th>Question</th><th>Product filter</th><th>Expected</th><th>Retrieved (source score)</th><th>Result</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.question }}</td><td>{{ r.product }}</td><td>{{ r.expected }}</td><td>{{ r.retrieved }}</td><td class="{{ 'ok' if r.verdict.startswith('PASS') else 'bad' }}">{{ r.verdict }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p>Summary: {{ passed }}/{{ rows|length }} passed.</p></div>
+{% endblock %}

@@ -1,0 +1,6 @@
+<style>
+  .nav{background:#2c5282;padding:0 24px;display:flex;gap:4px;flex-wrap:wrap}
+  .nav a{color:#fff;text-decoration:none;padding:10px 14px;font-size:.92rem;opacity:.85}
+  .nav a:hover,.nav a.on{opacity:1;background:rgba(255,255,255,.15)}
+</style>
+<nav class="nav">{% for url, label in nav_items %}<a href="{{ url }}" {% if request.path == url %}class="on"{% endif %}>{{ label }}</a>{% endfor %}</nav>

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block sub %}V6 &middot; AI Business Analyst agent (tool calling, multi-round, with execution trace){% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Ask the AI Business Analyst</h2>
+  <p class="label">Tools: calculate_average, get_business_kpis, get_product_performance, get_complaint_analysis, search_customer_feedback. Data: {{ state.source }}.</p>
+  <div id="chat" class="chat"></div>
+  <div class="row">
+    <input id="q" class="wide" type="text" style="flex:1" placeholder="Which product is riskiest, what are its complaints, and what should we do?">
+    <button id="send">Ask</button><button id="clear" class="secondary">Clear conversation</button>
+  </div>
+  <label>Agent: <select id="mode"><option value="auto">OpenAI function calling (rule-based planner if no key)</option><option value="rules">Rule-based planner only</option></select></label>
+  <p class="label">Demo multi-tool question: <a href="#" id="demo">Which product is riskiest, what are its main complaints, and what do reviews say? Recommend actions.</a></p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const chat=document.getElementById('chat'), q=document.getElementById('q');
+function el(tag,cls,text){const d=document.createElement(tag);if(cls)d.className=cls;if(text!==undefined)d.textContent=text;return d;}
+function add(text,cls){const d=el('div','msg '+cls,text);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function traceTable(trace){const t=el('table');const h=el('tr');['Round','Tool','Arguments','Status','Duration (ms)'].forEach(x=>h.appendChild(el('th',null,x)));t.appendChild(h);
+  trace.forEach(r=>{const tr=el('tr');[r.round,r.tool,r.args,r.status,r.ms].forEach((x,i)=>{const td=el('td',i==3?(x=='ok'?'ok':'bad'):null,String(x));tr.appendChild(td);});t.appendChild(tr);});return t;}
+async function send(text){text=text||q.value.trim();if(!text)return;add(text,'user');q.value='';
+  const b=document.getElementById('send');b.disabled=true;
+  try{const r=await fetch('/agent/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,mode:document.getElementById('mode').value})});
+    const j=await r.json();const d=add(j.answer||j.error,'bot');
+    if(j.label){d.appendChild(el('div','label',j.label+(j.rounds?(' | '+j.rounds+' round(s), '+j.trace.length+' tool call(s)'):'')+(j.notice?' | '+j.notice:'')));}
+    if(j.trace&&j.trace.length)d.appendChild(traceTable(j.trace));}
+  catch(e){add('Request failed: '+e,'bot');}b.disabled=false;q.focus();}
+document.getElementById('send').onclick=()=>send();
+q.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+document.getElementById('clear').onclick=async()=>{await fetch('/agent/clear',{method:'POST'});chat.innerHTML='';};
+document.getElementById('demo').onclick=e=>{e.preventDefault();send(e.target.textContent);};
+</script>
+{% endblock %}

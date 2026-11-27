@@ -1,0 +1,241 @@
+customer_id,product,feedback,sentiment,label_source
+D001,Mobile,"Amazing battery life, better than expected.",positive,machine_generated_vader_synthetic_text
+D002,Tablet,"Excellent build quality, I am very happy.",positive,machine_generated_vader_synthetic_text
+D003,Tablet,The battery life is awful and stopped working.,negative,machine_generated_vader_synthetic_text
+D004,Smart Watch,"Excellent delivery, I am very happy.",positive,machine_generated_vader_synthetic_text
+D005,Smart Watch,"Excellent keyboard, I am very happy.",positive,machine_generated_vader_synthetic_text
+D006,Mobile,The battery life is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D007,Smart Watch,"Terrible delivery, very disappointed.",negative,machine_generated_vader_synthetic_text
+D008,Mobile,"I love the price, highly recommended.",positive,machine_generated_vader_synthetic_text
+D009,Laptop,The customer support is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D010,Mobile,"Terrible keyboard, very disappointed.",negative,machine_generated_vader_synthetic_text
+D011,Mobile,"Poor screen, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D012,Laptop,The battery life is bad and frustrating.,negative,machine_generated_vader_synthetic_text
+D013,Smart Watch,The price is bad and frustrating.,negative,machine_generated_vader_synthetic_text
+D014,Smart Watch,I ordered it with the standard app.,neutral,machine_generated_vader_synthetic_text
+D015,Mobile,Great delivery and works perfectly.,positive,machine_generated_vader_synthetic_text
+D016,Headphones,The app is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D017,Smart Watch,I used the keyboard for a week.,neutral,machine_generated_vader_synthetic_text
+D018,Laptop,I ordered it with the standard price.,neutral,machine_generated_vader_synthetic_text
+D019,Headphones,Great app and works perfectly.,positive,machine_generated_vader_synthetic_text
+D020,Laptop,The keyboard is bad and frustrating.,negative,machine_generated_vader_synthetic_text
+D021,Headphones,I used the build quality for a week.,neutral,machine_generated_vader_synthetic_text
+D022,Tablet,"Horrible screen, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D023,Headphones,The screen is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D024,Headphones,The app is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D025,Smart Watch,"I love the battery life, highly recommended.",positive,machine_generated_vader_synthetic_text
+D026,Headphones,The keyboard arrived on Tuesday.,neutral,machine_generated_vader_synthetic_text
+D027,Laptop,Great customer support and works perfectly.,positive,machine_generated_vader_synthetic_text
+D028,Mobile,"Amazing price, better than expected.",positive,machine_generated_vader_synthetic_text
+D029,Smart Watch,The sound quality is okay.,positive,machine_generated_vader_synthetic_text
+D030,Tablet,"Poor sound quality, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D031,Tablet,I used the price for a week.,neutral,machine_generated_vader_synthetic_text
+D032,Smart Watch,The sound quality arrived on Tuesday.,neutral,machine_generated_vader_synthetic_text
+D033,Mobile,Great delivery and works perfectly.,positive,machine_generated_vader_synthetic_text
+D034,Tablet,Great customer support and works perfectly.,positive,machine_generated_vader_synthetic_text
+D035,Mobile,"Amazing camera, better than expected.",positive,machine_generated_vader_synthetic_text
+D036,Tablet,"Poor sound quality, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D037,Tablet,The battery life is bad and frustrating.,negative,machine_generated_vader_synthetic_text
+D038,Tablet,"Horrible price, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D039,Laptop,"Horrible price, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D040,Laptop,Great app and works perfectly.,positive,machine_generated_vader_synthetic_text
+D041,Headphones,The battery life is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D042,Tablet,Great camera and works perfectly.,positive,machine_generated_vader_synthetic_text
+D043,Headphones,The battery life is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D044,Mobile,The price is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D045,Headphones,"I love the keyboard, highly recommended.",positive,machine_generated_vader_synthetic_text
+D046,Laptop,"Terrible app, very disappointed.",negative,machine_generated_vader_synthetic_text
+D047,Smart Watch,The app is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D048,Mobile,"Excellent build quality, I am very happy.",positive,machine_generated_vader_synthetic_text
+D049,Smart Watch,The camera arrived on Tuesday.,neutral,machine_generated_vader_synthetic_text
+D050,Tablet,"I love the sound quality, highly recommended.",positive,machine_generated_vader_synthetic_text
+D051,Laptop,The customer support is bad and frustrating.,negative,machine_generated_vader_synthetic_text
+D052,Laptop,I used the camera for a week.,neutral,machine_generated_vader_synthetic_text
+D053,Mobile,"Poor delivery, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D054,Tablet,"Poor delivery, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D055,Mobile,The price is awful and stopped working.,negative,machine_generated_vader_synthetic_text
+D056,Mobile,The camera arrived on Tuesday.,neutral,machine_generated_vader_synthetic_text
+D057,Laptop,"Terrible customer support, very disappointed.",negative,machine_generated_vader_synthetic_text
+D058,Mobile,The build quality is bad and frustrating.,negative,machine_generated_vader_synthetic_text
+D059,Headphones,"Poor screen, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D060,Mobile,"Amazing delivery, better than expected.",positive,machine_generated_vader_synthetic_text
+D061,Smart Watch,The keyboard is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D062,Smart Watch,I used the screen for a week.,neutral,machine_generated_vader_synthetic_text
+D063,Laptop,The delivery is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D064,Mobile,"Horrible build quality, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D065,Smart Watch,"Amazing price, better than expected.",positive,machine_generated_vader_synthetic_text
+D066,Laptop,The sound quality arrived on Tuesday.,neutral,machine_generated_vader_synthetic_text
+D067,Laptop,The keyboard arrived on Tuesday.,neutral,machine_generated_vader_synthetic_text
+D068,Mobile,I ordered it with the standard keyboard.,neutral,machine_generated_vader_synthetic_text
+D069,Headphones,The camera arrived on Tuesday.,neutral,machine_generated_vader_synthetic_text
+D070,Laptop,"Terrible screen, very disappointed.",negative,machine_generated_vader_synthetic_text
+D071,Mobile,"Horrible delivery, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D072,Mobile,The customer support is okay.,positive,machine_generated_vader_synthetic_text
+D073,Tablet,Great keyboard and works perfectly.,positive,machine_generated_vader_synthetic_text
+D074,Tablet,"Amazing sound quality, better than expected.",positive,machine_generated_vader_synthetic_text
+D075,Headphones,"Amazing keyboard, better than expected.",positive,machine_generated_vader_synthetic_text
+D076,Tablet,The camera is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D077,Mobile,The camera is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D078,Smart Watch,Great keyboard and works perfectly.,positive,machine_generated_vader_synthetic_text
+D079,Mobile,Great sound quality and works perfectly.,positive,machine_generated_vader_synthetic_text
+D080,Laptop,The battery life is bad and frustrating.,negative,machine_generated_vader_synthetic_text
+D081,Tablet,The camera is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D082,Laptop,The battery life is bad and frustrating.,negative,machine_generated_vader_synthetic_text
+D083,Headphones,"Excellent screen, I am very happy.",positive,machine_generated_vader_synthetic_text
+D084,Tablet,"Terrible screen, very disappointed.",negative,machine_generated_vader_synthetic_text
+D085,Tablet,The keyboard is bad and frustrating.,negative,machine_generated_vader_synthetic_text
+D086,Headphones,"Horrible camera, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D087,Smart Watch,The delivery is bad and frustrating.,negative,machine_generated_vader_synthetic_text
+D088,Headphones,The delivery is bad and frustrating.,negative,machine_generated_vader_synthetic_text
+D089,Mobile,The screen is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D090,Headphones,"Terrible delivery, very disappointed.",negative,machine_generated_vader_synthetic_text
+D091,Mobile,"Poor screen, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D092,Mobile,I used the sound quality for a week.,neutral,machine_generated_vader_synthetic_text
+D093,Mobile,"Amazing delivery, better than expected.",positive,machine_generated_vader_synthetic_text
+D094,Laptop,The app is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D095,Mobile,Great price and works perfectly.,positive,machine_generated_vader_synthetic_text
+D096,Smart Watch,I used the price for a week.,neutral,machine_generated_vader_synthetic_text
+D097,Headphones,"Excellent build quality, I am very happy.",positive,machine_generated_vader_synthetic_text
+D098,Tablet,"Amazing app, better than expected.",positive,machine_generated_vader_synthetic_text
+D099,Smart Watch,"Poor camera, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D100,Tablet,"Terrible screen, very disappointed.",negative,machine_generated_vader_synthetic_text
+D101,Mobile,The screen is okay.,positive,machine_generated_vader_synthetic_text
+D102,Laptop,Great customer support and works perfectly.,positive,machine_generated_vader_synthetic_text
+D103,Smart Watch,I used the price for a week.,neutral,machine_generated_vader_synthetic_text
+D104,Tablet,The app is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D105,Laptop,"Poor battery life, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D106,Mobile,The screen is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D107,Laptop,"Excellent customer support, I am very happy.",positive,machine_generated_vader_synthetic_text
+D108,Mobile,"Excellent customer support, I am very happy.",positive,machine_generated_vader_synthetic_text
+D109,Smart Watch,The build quality is okay.,positive,machine_generated_vader_synthetic_text
+D110,Smart Watch,I used the keyboard for a week.,neutral,machine_generated_vader_synthetic_text
+D111,Tablet,Great screen and works perfectly.,positive,machine_generated_vader_synthetic_text
+D112,Headphones,The sound quality is okay.,positive,machine_generated_vader_synthetic_text
+D113,Headphones,"I love the camera, highly recommended.",positive,machine_generated_vader_synthetic_text
+D114,Headphones,The camera is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D115,Headphones,"Poor battery life, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D116,Laptop,The battery life is okay.,positive,machine_generated_vader_synthetic_text
+D117,Tablet,The camera arrived on Tuesday.,neutral,machine_generated_vader_synthetic_text
+D118,Smart Watch,"Terrible price, very disappointed.",negative,machine_generated_vader_synthetic_text
+D119,Tablet,"Horrible camera, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D120,Mobile,Great build quality and works perfectly.,positive,machine_generated_vader_synthetic_text
+D121,Mobile,"Amazing build quality, better than expected.",positive,machine_generated_vader_synthetic_text
+D122,Mobile,The screen is okay.,positive,machine_generated_vader_synthetic_text
+D123,Headphones,"Horrible sound quality, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D124,Smart Watch,The customer support is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D125,Headphones,"Terrible app, very disappointed.",negative,machine_generated_vader_synthetic_text
+D126,Headphones,"Amazing battery life, better than expected.",positive,machine_generated_vader_synthetic_text
+D127,Headphones,The build quality is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D128,Headphones,Great build quality and works perfectly.,positive,machine_generated_vader_synthetic_text
+D129,Headphones,"Amazing screen, better than expected.",positive,machine_generated_vader_synthetic_text
+D130,Tablet,The delivery is awful and stopped working.,negative,machine_generated_vader_synthetic_text
+D131,Laptop,"Terrible customer support, very disappointed.",negative,machine_generated_vader_synthetic_text
+D132,Mobile,The keyboard is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D133,Laptop,"I love the customer support, highly recommended.",positive,machine_generated_vader_synthetic_text
+D134,Laptop,The camera is bad and frustrating.,negative,machine_generated_vader_synthetic_text
+D135,Mobile,I ordered it with the standard price.,neutral,machine_generated_vader_synthetic_text
+D136,Smart Watch,The customer support arrived on Tuesday.,positive,machine_generated_vader_synthetic_text
+D137,Mobile,"Terrible camera, very disappointed.",negative,machine_generated_vader_synthetic_text
+D138,Tablet,The camera is awful and stopped working.,negative,machine_generated_vader_synthetic_text
+D139,Tablet,The keyboard is okay.,positive,machine_generated_vader_synthetic_text
+D140,Mobile,The battery life is okay.,positive,machine_generated_vader_synthetic_text
+D141,Headphones,"Excellent price, I am very happy.",positive,machine_generated_vader_synthetic_text
+D142,Tablet,The battery life is okay.,positive,machine_generated_vader_synthetic_text
+D143,Mobile,"Horrible customer support, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D144,Laptop,The camera is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D145,Tablet,"Excellent app, I am very happy.",positive,machine_generated_vader_synthetic_text
+D146,Laptop,"I love the delivery, highly recommended.",positive,machine_generated_vader_synthetic_text
+D147,Mobile,The app arrived on Tuesday.,neutral,machine_generated_vader_synthetic_text
+D148,Smart Watch,"Terrible app, very disappointed.",negative,machine_generated_vader_synthetic_text
+D149,Headphones,The keyboard is okay.,positive,machine_generated_vader_synthetic_text
+D150,Mobile,"Terrible keyboard, very disappointed.",negative,machine_generated_vader_synthetic_text
+D151,Headphones,"I love the keyboard, highly recommended.",positive,machine_generated_vader_synthetic_text
+D152,Laptop,"Horrible battery life, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D153,Laptop,The app is awful and stopped working.,negative,machine_generated_vader_synthetic_text
+D154,Tablet,"I love the app, highly recommended.",positive,machine_generated_vader_synthetic_text
+D155,Laptop,The delivery is bad and frustrating.,negative,machine_generated_vader_synthetic_text
+D156,Laptop,"Amazing battery life, better than expected.",positive,machine_generated_vader_synthetic_text
+D157,Laptop,The app is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D158,Smart Watch,The delivery arrived on Tuesday.,neutral,machine_generated_vader_synthetic_text
+D159,Laptop,Great camera and works perfectly.,positive,machine_generated_vader_synthetic_text
+D160,Headphones,Great keyboard and works perfectly.,positive,machine_generated_vader_synthetic_text
+D161,Tablet,I used the screen for a week.,neutral,machine_generated_vader_synthetic_text
+D162,Mobile,"Horrible app, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D163,Mobile,"Terrible app, very disappointed.",negative,machine_generated_vader_synthetic_text
+D164,Smart Watch,"Poor sound quality, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D165,Smart Watch,"Poor screen, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D166,Laptop,I used the build quality for a week.,neutral,machine_generated_vader_synthetic_text
+D167,Laptop,The battery life arrived on Tuesday.,neutral,machine_generated_vader_synthetic_text
+D168,Headphones,I used the build quality for a week.,neutral,machine_generated_vader_synthetic_text
+D169,Smart Watch,The screen is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D170,Smart Watch,"I love the battery life, highly recommended.",positive,machine_generated_vader_synthetic_text
+D171,Laptop,"I love the sound quality, highly recommended.",positive,machine_generated_vader_synthetic_text
+D172,Headphones,"Amazing camera, better than expected.",positive,machine_generated_vader_synthetic_text
+D173,Headphones,"Amazing battery life, better than expected.",positive,machine_generated_vader_synthetic_text
+D174,Smart Watch,I ordered it with the standard camera.,neutral,machine_generated_vader_synthetic_text
+D175,Laptop,"Excellent price, I am very happy.",positive,machine_generated_vader_synthetic_text
+D176,Mobile,"Poor app, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D177,Tablet,Great sound quality and works perfectly.,positive,machine_generated_vader_synthetic_text
+D178,Headphones,"Poor customer support, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D179,Headphones,"Amazing delivery, better than expected.",positive,machine_generated_vader_synthetic_text
+D180,Tablet,"Amazing screen, better than expected.",positive,machine_generated_vader_synthetic_text
+D181,Mobile,"Excellent delivery, I am very happy.",positive,machine_generated_vader_synthetic_text
+D182,Smart Watch,The delivery is bad and frustrating.,negative,machine_generated_vader_synthetic_text
+D183,Headphones,"Horrible price, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D184,Mobile,Great screen and works perfectly.,positive,machine_generated_vader_synthetic_text
+D185,Tablet,"Excellent build quality, I am very happy.",positive,machine_generated_vader_synthetic_text
+D186,Headphones,The delivery is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D187,Smart Watch,The price is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D188,Mobile,The customer support is described in the manual.,positive,machine_generated_vader_synthetic_text
+D189,Laptop,"Amazing customer support, better than expected.",positive,machine_generated_vader_synthetic_text
+D190,Headphones,The camera is awful and stopped working.,negative,machine_generated_vader_synthetic_text
+D191,Mobile,"Terrible customer support, very disappointed.",negative,machine_generated_vader_synthetic_text
+D192,Smart Watch,The app is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D193,Headphones,"Terrible sound quality, very disappointed.",negative,machine_generated_vader_synthetic_text
+D194,Smart Watch,The app is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D195,Smart Watch,The app is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D196,Mobile,The delivery is okay.,positive,machine_generated_vader_synthetic_text
+D197,Tablet,"Excellent app, I am very happy.",positive,machine_generated_vader_synthetic_text
+D198,Laptop,"Excellent sound quality, I am very happy.",positive,machine_generated_vader_synthetic_text
+D199,Laptop,"I love the sound quality, highly recommended.",positive,machine_generated_vader_synthetic_text
+D200,Tablet,"Horrible screen, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D201,Headphones,The keyboard is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D202,Headphones,Great keyboard and works perfectly.,positive,machine_generated_vader_synthetic_text
+D203,Tablet,"I love the app, highly recommended.",positive,machine_generated_vader_synthetic_text
+D204,Headphones,Great app and works perfectly.,positive,machine_generated_vader_synthetic_text
+D205,Tablet,The battery life is awful and stopped working.,negative,machine_generated_vader_synthetic_text
+D206,Headphones,The battery life is okay.,positive,machine_generated_vader_synthetic_text
+D207,Smart Watch,"Excellent customer support, I am very happy.",positive,machine_generated_vader_synthetic_text
+D208,Smart Watch,"I love the delivery, highly recommended.",positive,machine_generated_vader_synthetic_text
+D209,Headphones,"Horrible build quality, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D210,Mobile,"Terrible customer support, very disappointed.",negative,machine_generated_vader_synthetic_text
+D211,Tablet,The delivery is okay.,positive,machine_generated_vader_synthetic_text
+D212,Mobile,"Poor delivery, I regret buying this.",negative,machine_generated_vader_synthetic_text
+D213,Mobile,"I love the customer support, highly recommended.",positive,machine_generated_vader_synthetic_text
+D214,Tablet,"Amazing keyboard, better than expected.",positive,machine_generated_vader_synthetic_text
+D215,Mobile,"Amazing price, better than expected.",positive,machine_generated_vader_synthetic_text
+D216,Laptop,I ordered it with the standard sound quality.,neutral,machine_generated_vader_synthetic_text
+D217,Laptop,The battery life arrived on Tuesday.,neutral,machine_generated_vader_synthetic_text
+D218,Mobile,The battery life is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D219,Mobile,"Horrible app, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D220,Headphones,The screen is okay.,positive,machine_generated_vader_synthetic_text
+D221,Headphones,The sound quality arrived on Tuesday.,neutral,machine_generated_vader_synthetic_text
+D222,Tablet,"Horrible battery life, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D223,Smart Watch,"I love the build quality, highly recommended.",positive,machine_generated_vader_synthetic_text
+D224,Laptop,"Terrible screen, very disappointed.",negative,machine_generated_vader_synthetic_text
+D225,Headphones,"Amazing screen, better than expected.",positive,machine_generated_vader_synthetic_text
+D226,Mobile,"Horrible build quality, a complete waste of money.",negative,machine_generated_vader_synthetic_text
+D227,Headphones,The screen is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D228,Smart Watch,Great build quality and works perfectly.,positive,machine_generated_vader_synthetic_text
+D229,Smart Watch,The build quality is awful and stopped working.,negative,machine_generated_vader_synthetic_text
+D230,Smart Watch,"Terrible price, very disappointed.",negative,machine_generated_vader_synthetic_text
+D231,Smart Watch,"Excellent price, I am very happy.",positive,machine_generated_vader_synthetic_text
+D232,Laptop,"Excellent customer support, I am very happy.",positive,machine_generated_vader_synthetic_text
+D233,Laptop,The build quality is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D234,Headphones,The battery life is fantastic and reliable.,positive,machine_generated_vader_synthetic_text
+D235,Headphones,"I love the customer support, highly recommended.",positive,machine_generated_vader_synthetic_text
+D236,Tablet,"Excellent battery life, I am very happy.",positive,machine_generated_vader_synthetic_text
+D237,Laptop,The app is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D238,Smart Watch,I used the price for a week.,neutral,machine_generated_vader_synthetic_text
+D239,Mobile,The sound quality is described in the manual.,neutral,machine_generated_vader_synthetic_text
+D240,Headphones,Great keyboard and works perfectly.,positive,machine_generated_vader_synthetic_text
